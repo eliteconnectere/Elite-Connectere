@@ -42,7 +42,7 @@ export const prepareGmailConnect = createServerFn({ method: "POST" })
         ? url.origin
         : configuredPublicUrl
           ? new URL(configuredPublicUrl).origin
-          : "https://d-mailer.vercel.app";
+          : "https://eliteconnectere.site";
     const redirectUri = `${origin}/api/public/gmail/callback`;
 
     const { googleClientId } = await import("@/server/google.server");
