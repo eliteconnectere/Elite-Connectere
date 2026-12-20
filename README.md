@@ -2,7 +2,7 @@
 
 **Elite Connectere is an AI-powered cloud email outreach and campaign workspace.** It combines campaign preparation, recipient management, connected Gmail accounts, delivery controls, and Rex — the in-app AI assistant — in one workspace.
 
-Production application: https://d-mailer.vercel.app
+Production application: https://eliteconnectere.site
 
 ## Product vision
 
@@ -104,7 +104,7 @@ Google can reject requests or temporarily rate-limit an account or API project. 
 
 ### Vercel
 
-The browser application is deployed at https://d-mailer.vercel.app. Vercel hosts the user-facing app and its authenticated server functions.
+The browser application is deployed at https://eliteconnectere.site. Vercel hosts the user-facing app and its authenticated server functions.
 
 ### Supabase
 
