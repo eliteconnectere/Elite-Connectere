@@ -20,7 +20,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 
-const URL = "https://d-mailer.vercel.app/";
+const URL = "https://eliteconnectere.site/";
 const TITLE = GOOGLE_REVIEW_MODE ? REVIEW_HEAD.home.title : "Elite Connectere — AI-Powered Campaign Workspace with Rex";
 const DESC = GOOGLE_REVIEW_MODE ? REVIEW_HEAD.home.desc :
   "Elite Connectere is an AI-powered outreach workspace with Rex, an AI Workspace Agent designed to reason, create, and operate connected app features with approval for consequential actions.";
@@ -28,7 +28,7 @@ const DESC = GOOGLE_REVIEW_MODE ? REVIEW_HEAD.home.desc :
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { property: "og:image", content: "https://d-mailer.vercel.app/icon-512.png" },
+      { property: "og:image", content: "https://eliteconnectere.site/icon-512.png" },
       { title: TITLE },
       { name: "description", content: DESC },
       { name: "google-site-verification", content: "VFwjI5_OReIQtWS2Pxc7ftZ-tZCwQhHcHiQuPQgaXXM" },
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: URL },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:image", content: "https://d-mailer.vercel.app/icon-512.png" },
+      { name: "twitter:image", content: "https://eliteconnectere.site/icon-512.png" },
     ],
     links: [{ rel: "canonical", href: URL }],
     scripts: [
@@ -253,7 +253,7 @@ function Landing() {
       <footer className="mx-auto max-w-xl border-t border-line px-4 py-3.5 text-center">
         <p className="text-[12px] text-ink-soft">Elite Connectere · AI-powered campaign workspace with Rex</p>
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12px] font-medium text-ink">
-          <a href="https://d-mailer.vercel.app" className="inline-flex items-center gap-1" aria-label="Elite Connectere website"><Globe className="size-3.5 text-brand" /> Website</a>
+          <a href="https://eliteconnectere.site" className="inline-flex items-center gap-1" aria-label="Elite Connectere website"><Globe className="size-3.5 text-brand" /> Website</a>
           <a href="https://www.youtube.com/@Elite Connectere" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1" aria-label="Elite Connectere on YouTube"><Youtube className="size-3.5 text-brand" /> YouTube</a>
           
           <a href="https://www.facebook.com/Elite Connectere" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1" aria-label="Elite Connectere on Facebook"><Facebook className="size-3.5 text-brand" /> Facebook</a>
