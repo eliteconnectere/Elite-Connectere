@@ -18,6 +18,7 @@ import {
   Rocket,
   ArrowRight,
   ArrowDown,
+  Sparkles,
 } from "lucide-react";
 
 const URL = "https://eliteconnectere.site/";
