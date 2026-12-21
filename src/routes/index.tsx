@@ -18,7 +18,6 @@ import {
   Rocket,
   ArrowRight,
   ArrowDown,
-  Sparkles,
 } from "lucide-react";
 
 const URL = "https://eliteconnectere.site/";
@@ -123,12 +122,12 @@ function Landing() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4">
-        <section className="relative isolate my-5 overflow-hidden rounded-[28px] border border-brand/15 bg-gradient-to-br from-[#101a46] via-[#202f79] to-[#4158b5] px-5 py-8 shadow-xl shadow-brand/10 sm:my-8 sm:px-8 sm:py-12">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-sky-100"> <span className="size-1.5 animate-pulse rounded-full bg-emerald-300" /> AI-powered campaign workspace</p>
-          <h1 className="mt-4 max-w-2xl text-[30px] font-bold leading-[1.08] tracking-tight text-white sm:text-[42px]">
+        <section className="py-8 sm:py-12">
+          <p className="text-[11.5px] font-semibold uppercase tracking-wide text-brand">AI-powered campaign workspace</p>
+          <h1 className="mt-2 text-[26px] font-bold leading-tight text-ink sm:text-[34px]">
             Prepare, manage and run personalised campaigns with Rex AI and Cloud Background Worker
           </h1>
-          <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-blue-50/85">
+          <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">
             Elite Connectere brings bulk email campaign preparation, personalisation, management and
             execution together with Rex, your built-in AI Workspace Agent. Build a campaign for a large
             recipient list, validate addresses, create individually personalised messages, review the
@@ -139,45 +138,19 @@ function Landing() {
             publishing, deleting or changing important settings, Rex presents the exact action for your
             approval before the application executes it. When a campaign is successfully handed off, the Cloud Background Worker can continue running it on Elite Connectere's cloud infrastructure even after you close the browser or switch off your phone.
           </p>
-          <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-blue-100/80">
+          <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">
             Elite Engine supports multi-account bulk delivery through Gmail profiles you connect with
             Google sign-in. Eligible higher plans support up to 50 connected profiles. The engine manages available
             sender profiles and their applicable daily limits, helping a campaign continue through another
             available connected profile when the current one reaches its limit.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link to="/app" className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-[13.5px] font-bold text-[#17245b] shadow-lg transition hover:-translate-y-0.5">
+            <Link to="/app" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-[13.5px] font-semibold text-primary-foreground">
               Launch Workspace <ArrowRight className="size-4" />
             </Link>
-            <Link to="/auth" className="rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-[13.5px] font-semibold text-white backdrop-blur transition hover:bg-white/15">
+            <Link to="/auth" className="rounded-xl border border-line px-4 py-2.5 text-[13.5px] font-semibold text-ink">
               Sign in
             </Link>
-          </div>
-          <div className="mt-8 rounded-2xl border border-white/15 bg-slate-950/25 p-3 shadow-2xl backdrop-blur-md sm:p-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-white/10"><Mail className="size-4 text-sky-100" /></div>
-                <div><p className="text-[12px] font-semibold text-white">Campaign workspace</p><p className="text-[10px] text-blue-100/65">Your work, organised in one place</p></div>
-              </div>
-              <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-semibold text-emerald-200">CONTROL CENTRE</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 py-3">
-              {[
-                ["01", "Build list"],
-                ["02", "Personalise"],
-                ["03", "Review & send"],
-              ].map(([number, label]) => (
-                <div key={number} className="rounded-xl border border-white/10 bg-white/[0.06] p-2.5 sm:p-3">
-                  <p className="text-[10px] font-bold text-sky-200">{number}</p>
-                  <p className="mt-1 text-[10px] font-semibold text-white sm:text-[11px]">{label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5">
-              <div className="flex items-center gap-2"><Sparkles className="size-4 text-amber-200" /><span className="text-[11px] font-medium text-white">Rex AI workspace assistant</span></div>
-              <span className="text-[10px] text-blue-100/65">Ready when you are</span>
-            </div>
-            <p className="mt-2 text-center text-[9px] text-blue-100/50">Product preview · no sample campaign data or delivery metrics</p>
           </div>
         </section>
 
