@@ -6,7 +6,7 @@
 
 import { randomBytes } from "node:crypto";
 
-export const PROMAXX_TEAM_SEAT_LIMIT = null; // No member-count cap; the subscription pool is the limit.
+const PROMAXX_TEAM_SEAT_LIMIT = null; // No member-count cap; the subscription pool is the limit.
 
 export type TeamSeat = {
   id: string;
@@ -112,24 +112,6 @@ export async function teamUserIdsFor(
   return { ownerUserId: userId, userIds: [...ids] };
 }
 
-export async function countTeamGmailProfiles(
-  userIds: string[],
-  connectorId = "google_mail",
-): Promise<number> {
-  if (userIds.length === 0) return 0;
-  const db = await admin();
-  const { count, error } = await db
-    .from("gmail_profiles")
-    .select("id", { count: "exact", head: true })
-    .in("user_id", userIds)
-    .eq("connector_id", connectorId);
-  if (error) {
-    console.error("countTeamGmailProfiles", error.message);
-    return 0;
-  }
-  return count ?? 0;
-}
-
 export type OwnerGmailAllocation = {
   planLimit: number;
   ownerConnected: number;
@@ -172,62 +154,6 @@ export async function ownerGmailAllocation(
     reserved,
     remaining: Math.max(0, planLimit - reserved),
   };
-}
-
-export async function teamSharedProfileGate(
-  userId: string,
-  email: string | undefined,
-  planProfileLimit: number,
-  connectorId = "google_mail",
-): Promise<{ shared: boolean; used: number; limit: number; remaining: number }> {
-  const team = await teamUserIdsFor(userId, email);
-  if (!team) {
-    return { shared: false, used: 0, limit: planProfileLimit, remaining: planProfileLimit };
-  }
-  let sharedLimit = planProfileLimit;
-  if (team.ownerUserId !== userId) {
-    const { ensureBilling, entitlementsFor } = await import("@/server/billing.server");
-    const db = await admin();
-    const { data: ownerUser } = await db.auth.admin.getUserById(team.ownerUserId);
-    const ownerEnt = await entitlementsFor(
-      await ensureBilling(team.ownerUserId),
-      ownerUser.user?.email,
-    );
-    const ownerPlanEligible =
-      ownerEnt.plan === "premium" || ownerEnt.plan === "promaxx" || ownerEnt.plan === "company";
-    // Never let an active/trial member bypass an expired plan or a sharing
-    // warning through the Gmail OAuth endpoint.
-    if (!ownerPlanEligible || ownerEnt.sharingBlocked) {
-      return { shared: true, used: 0, limit: 0, remaining: 0 };
-    }
-    sharedLimit = ownerEnt.profileLimit;
-  }
-  const allocation = await ownerGmailAllocation(team.ownerUserId, sharedLimit, connectorId);
-  return {
-    shared: true,
-    used: allocation.reserved,
-    limit: sharedLimit,
-    remaining: allocation.remaining,
-  };
-}
-
-/** Assistant's own connected Gmail count vs owner-set max on their seat. */
-export async function assistantGmailCap(
-  userId: string,
-  email: string | undefined,
-  connectorId = "google_mail",
-): Promise<{ capped: boolean; used: number; limit: number } | null> {
-  const seat = await findActiveMembership(userId, email);
-  if (!seat) return null;
-  const limit = Math.max(1, seat.max_gmail_profiles ?? 1);
-  const db = await admin();
-  const { count } = await db
-    .from("gmail_profiles")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .eq("connector_id", connectorId);
-  const used = count ?? 0;
-  return { capped: true, used, limit };
 }
 
 export async function inviteMember(

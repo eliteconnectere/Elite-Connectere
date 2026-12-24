@@ -328,9 +328,7 @@ html.night-mode-light > body { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .mode-out,
   .mode-in,
-  .night-mode-light::before,
-  .magic-floating-orbit,
-  .magic-floating-core {
+  .night-mode-light::before {
     animation-duration: 0.01s;
   }
 }
@@ -376,52 +374,4 @@ input, textarea, select { font-size: max(16px, 1em); }
 .ec-bold body { font-weight: 500; }
 .ec-bold .font-semibold { font-weight: 700; }
 
-/* Elite Studio ProMaxx crown-spin celebration */
-.ec-spin-confetti-layer {
-  position: fixed;
-  z-index: 90;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ec-spin-confetti-piece {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 8px;
-  height: 13px;
-  border-radius: 2px;
-  background: hsl(var(--confetti-hue) 92% 58%);
-  opacity: 0;
-  transform: translate3d(0, 0, 0) rotate(0);
-  animation: ec-spin-confetti-burst 2.8s cubic-bezier(.12,.72,.2,1) var(--confetti-delay) both;
-  box-shadow: 0 1px 5px hsl(var(--confetti-hue) 90% 50% / .35);
-}
-.ec-spin-confetti-piece:nth-child(3n) {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-.ec-spin-confetti-piece:nth-child(4n) {
-  width: 5px;
-  height: 16px;
-}
-@keyframes ec-spin-confetti-burst {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(.45);
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(var(--confetti-x) + var(--confetti-drift)), calc(100vh + var(--confetti-y)), 0) rotate(calc(var(--confetti-rotation) + 900deg)) scale(1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ec-spin-confetti-piece {
-    animation-duration: 1.2s;
-  }
-}
 

@@ -26,7 +26,7 @@ const DEFAULT_BODY =
   "Celebrating with you";
 
 /** Friendly first name from an email, e.g. osanle001@gmail.com -> Osanle. */
-export function nameFromEmail(email: string) {
+function nameFromEmail(email: string) {
   const word = (email.split("@")[0] ?? "").split(/[^a-zA-Z]+/).find(Boolean) ?? "";
   return word ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() : "there";
 }

@@ -76,7 +76,7 @@ export function showTip(id: string) {
   window.dispatchEvent(new CustomEvent("ec:show-tip", { detail: id }));
 }
 
-export const PANEL_TIPS: Record<string, string> = {
+const PANEL_TIPS: Record<string, string> = {
   radar: "radar-hub",
   chat: "private-chat",
   studio: "custom-studio",

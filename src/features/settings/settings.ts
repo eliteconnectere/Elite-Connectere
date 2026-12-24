@@ -1,6 +1,6 @@
 /** Application configuration — separate from the campaign workspace snapshot. */
 
-export const SETTINGS_KEY = "ec.settings.v1";
+const SETTINGS_KEY = "ec.settings.v1";
 
 export const NOTIFICATION_KINDS = [
   ["gmailExhausted", "Gmail profile exhausted"],

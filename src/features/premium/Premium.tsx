@@ -5,7 +5,7 @@ import { startEliteCelebration } from "@/lib/elite-celebration";
 
 export type PlanId = "starter" | "standard" | "premium" | "promaxx";
 
-export const PRICES: Record<
+const PRICES: Record<
   PlanId,
   { title: string; normal: number; promo: number; perks: string }
 > = {
@@ -75,7 +75,7 @@ export function Countdown({ endsAt }: { endsAt: string }) {
   );
 }
 
-export function PriceCard({
+function PriceCard({
   title,
   normal,
   promo,

@@ -11,7 +11,7 @@ export type DidYouKnowTip = {
   place?: string;
 };
 
-export const DID_YOU_KNOW_TIPS: DidYouKnowTip[] = [
+const DID_YOU_KNOW_TIPS: DidYouKnowTip[] = [
   {
     id: "rex-agent-nav",
     title: "Did you know Agent Rex can do this for you?",

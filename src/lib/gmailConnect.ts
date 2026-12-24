@@ -28,11 +28,6 @@ const FINAL = new Set([
 
 let cancelCurrent: (() => void) | null = null;
 
-/** Cancels the connection currently waiting on Google, if any. */
-export function cancelGmailConnect() {
-  cancelCurrent?.();
-}
-
 function waitForServer(attempt: string) {
   return new Promise<Outcome>((resolve, reject) => {
     const started = Date.now();

@@ -1,10 +1,10 @@
 // Server-only: stores a Google-authorised Gmail account as a sending profile
 // for a Master account. Used by the server-side Google callback.
-export const CONNECTOR_ID = "google_mail";
-export const GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
+const CONNECTOR_ID = "google_mail";
+const GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
 // Narrowest scopes needed: identify the sender + send. gmail.readonly was never used
 // (restricted scope → CASA) and is removed for Google verification.
-export const GMAIL_SCOPES = ["openid", "email", "https://www.googleapis.com/auth/gmail.send"];
+const GMAIL_SCOPES = ["openid", "email", "https://www.googleapis.com/auth/gmail.send"];
 export const ATTEMPT_TTL_MS = 20 * 60_000;
 
 export type ConnectOutcome = {

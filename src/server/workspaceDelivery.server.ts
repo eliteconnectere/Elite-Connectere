@@ -16,9 +16,9 @@ import { parseGoogleQuotaError, rawEmail, rawGroupEmail, readGmailProjectQuotaSt
 import type { BillingRow, Entitlements } from "@/server/billing.server";
 import type { IdentityUsage, ProfileRow } from "@/server/gmailProfiles.server";
 
-export const GMAIL_CONNECTOR_ID = "google_mail";
+const GMAIL_CONNECTOR_ID = "google_mail";
 export const MAX_GROUP_RECIPIENTS = 500;
-export const CLAIM_LEASE_SECONDS = 240;
+const CLAIM_LEASE_SECONDS = 240;
 
 export type CampaignStatus = "ready" | "scheduled" | "running" | "paused" | "completed" | "needs_review" | "failed" | "cancelled";
 
@@ -222,14 +222,14 @@ export async function pauseCampaign(db: Db, campaignId: string, reason: string) 
   if (error) throw error;
 }
 
-export function messageFor(campaign: Pick<WorkerCampaign, "subject" | "body">, row: Pick<ClaimedRecipient, "message_subject" | "message_body">) {
+function messageFor(campaign: Pick<WorkerCampaign, "subject" | "body">, row: Pick<ClaimedRecipient, "message_subject" | "message_body">) {
   return {
     subject: String(row.message_subject ?? campaign.subject ?? "").slice(0, 500),
     body: String(row.message_body ?? campaign.body ?? "").slice(0, 20000),
   };
 }
 
-export function bodyHashOf(body: string) {
+function bodyHashOf(body: string) {
   return createHash("sha256").update(body).digest("hex").slice(0, 64);
 }
 

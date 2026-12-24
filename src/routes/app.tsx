@@ -77,14 +77,12 @@ import {
   Database,
   LogOut,
   Target,
-  History,
   Copy,
   Globe,
   Youtube,
   Facebook,
   Volume2,
   Search,
-  Users,
   Route as RouteIcon,
   WalletCards,
   UserRoundCog,
@@ -100,7 +98,6 @@ import {
 } from "lucide-react";
 import {
   fill,
-  parseList,
   parseRecipientFileText,
   type Generated,
   type Recipient,
@@ -440,21 +437,6 @@ function TemplateEditor({
 
   // Every shortcut is only a lookup into the user's saved Snippets.
   // Never inject preset subject lines or message bodies from hardcoded copy.
-  const loadSavedSnippet = (label: string) => {
-    const needle = label.trim().toLowerCase();
-    const snippet = savedSnippets.find((item) =>
-      [item.title, item.tag, item.category].some((field) =>
-        typeof field === "string" && field.toLowerCase().includes(needle)
-      )
-    );
-    if (!snippet) {
-      toast.info(`No saved "${label}" Snippet was found. Your subject and message were left unchanged.`);
-      return;
-    }
-    onChange({ subject: snippet.subject ?? "", body: snippet.body ?? "" });
-    toast.success(`Loaded your saved "${label}" Snippet into ${title}`);
-  };
-
   const subjectChips = ["Quick question", "Partnership", "Exclusive offer"];
   const toneChips: [string, () => void][] = [];
   return (
@@ -960,7 +942,6 @@ function Workspace() {
   const [chatSettingsOpen, setChatSettingsOpen] = useState(false);
   const [chatSettingsReturnToMenuView, setChatSettingsReturnToMenuView] = useState<AppMenuView | null>(null);
   const chatEligible = Boolean(entitlements?.premium || entitlements?.company || entitlements?.companyAdmin);
-  const duplicateProtectionEligible = true;
   const [chatOpen, setChatOpen] = useState(false);
   const [activeChat, setActiveChat] = useState<string | null>(null);
   const planAlert = (() => {
@@ -1097,11 +1078,7 @@ function Workspace() {
     })),
     ...applicationSearchExtras,
   ]);
-  const [plannerKind, setPlannerKind] = useState<"Note" | "Plan" | "Template">("Note");
-  const [plannerTitle, setPlannerTitle] = useState("");
-  const [plannerBody, setPlannerBody] = useState("");
   const [planner, setPlanner] = useState<PlannerItem[]>([]);
-  const [plannerEditing, setPlannerEditing] = useState<number | null>(null);
   const [smartFillHistory, setSmartFillHistory] = useState<SmartFillSet[]>([]);
 
   const [confirming, setConfirming] = useState<
@@ -3944,7 +3921,6 @@ function removeCategory(kind: "duplicate" | "risky") {
   const riskyPress = useLongPress(() => {
     if (counts.risky > 0) setConfirming({ kind: "risky", count: counts.risky });
   }, 2000);
-  const plannerPress = useLongPress(() => setPlannerEditing(null));
 
 
   useEffect(() => {

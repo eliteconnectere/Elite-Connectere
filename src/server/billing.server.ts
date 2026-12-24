@@ -3,9 +3,9 @@
 // restart on refresh, logout or reinstall.
 
 /** Elite Engine free trial, anchored to the server-side account creation time. */
-export const TRIAL_DAYS = 5;
+const TRIAL_DAYS = 5;
 export const PROMO_DAYS = 15;
-export const TRIAL_PROFILES_PER_DAY = 5;
+const TRIAL_PROFILES_PER_DAY = 5;
 
 export type BillingRow = {
   user_id: string;
@@ -153,7 +153,7 @@ function plus(iso: string, days: number): string {
  * Elite Engine call sites. Group delivery passes the number of recipients
  * confirmed delivered in that Gmail message.
  */
-export async function countSends(userId: string, sinceIso: string): Promise<number> {
+async function countSends(userId: string, sinceIso: string): Promise<number> {
   const db = await admin();
   const { count, error } = await db
     .from("send_events")

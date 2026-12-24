@@ -2,7 +2,7 @@
 // server functions and the Railway background worker. No secrets, no I/O.
 
 /** Required for Google Workspace API / Email Sender Guidelines compliance. */
-export const UNSUBSCRIBE_FOOTER_HTML = `
+const UNSUBSCRIBE_FOOTER_HTML = `
 <br><br>
 <hr style="border: none; border-top: 1px solid #eaeaea; margin: 20px 0;">
 <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #eeeeee; text-align: center; font-size: 12px; color: #777777; font-family: sans-serif;">
@@ -11,7 +11,7 @@ export const UNSUBSCRIBE_FOOTER_HTML = `
 </div>
 `.trim();
 
-export function withUnsubscribeFooter(body: string): string {
+function withUnsubscribeFooter(body: string): string {
   const src = String(body ?? "");
   if (/d-mailer\.vercel\.app\/unsubscribe/i.test(src) && /unsubscribe/i.test(src)) {
     return src;

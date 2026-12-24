@@ -22,7 +22,7 @@ export async function isCompanyOwner(email?: string | null) {
 }
 
 /** Claim an invitation only for the authenticated account whose verified email matches it. */
-export async function claimPendingCompanySeat(userId: string, email?: string | null) {
+async function claimPendingCompanySeat(userId: string, email?: string | null) {
   const normalized = (email ?? "").trim().toLowerCase();
   if (!normalized) return null;
   const client = await db();

@@ -1,11 +1,11 @@
 /** Versioned local snapshot of the shared campaign workspace. */
 import type { Generated, Recipient } from "@/features/data";
 
-export const WORKSPACE_KEY = "ec.workspace.v2";
-export const ONBOARDING_KEY = "ec.onboarding.v2";
+const WORKSPACE_KEY = "ec.workspace.v2";
+const ONBOARDING_KEY = "ec.onboarding.v2";
 export const TERMS_VERSION = "2026-11-07";
 export const AUTO_RESUME_DEFAULT = true;
-export const AUTO_RESUME_PREFERENCE_KEY = "ec-engine-auto-resume";
+const AUTO_RESUME_PREFERENCE_KEY = "ec-engine-auto-resume";
 
 export function readAutoResumePreference(uid: string): boolean {
   if (typeof window === "undefined") return AUTO_RESUME_DEFAULT;
